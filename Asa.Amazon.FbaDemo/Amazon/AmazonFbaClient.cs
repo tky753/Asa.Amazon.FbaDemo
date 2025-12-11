@@ -1,3 +1,4 @@
+using Amazon;
 using Amazon.Runtime;
 using Amazon.Runtime.Internal;
 using Amazon.SecurityToken;
@@ -6,8 +7,12 @@ using Asa.Amazon.FbaDemo.Amazon.Model;
 
 namespace Asa.Amazon.FbaDemo.Amazon;
 
-public class AmazonFbaClient(AWSCredentials credentials, string serviceUrl)
-    : AmazonServiceClient(credentials, new AmazonFbaConfig { ServiceURL = serviceUrl})
+public class AmazonFbaClient(AWSCredentials credentials, string serviceUrl, RegionEndpoint authRegion)
+    : AmazonServiceClient(credentials, new AmazonFbaConfig
+    {
+        ServiceURL = serviceUrl,
+        AuthenticationRegion = authRegion.SystemName
+    })
 {
     // public AmazonFbaClient(string awsAccessKeyId, string awsSecretAccessKey, string awsSessionToken,
     //     AmazonFbaConfig? config = null)

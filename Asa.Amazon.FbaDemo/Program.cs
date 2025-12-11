@@ -29,7 +29,7 @@ class Program
         {
             var assumeRoleRes = await client.AssumeRoleAsync(assumeRoleReq);
 
-            var client3 = new AmazonFbaClient(assumeRoleRes.Credentials, serviceUrl);
+            var client3 = new AmazonFbaClient(assumeRoleRes.Credentials, serviceUrl, region);
 
             await client3.PublishTrackingIdAsync(new PublishTrackingIdRequest
             {
